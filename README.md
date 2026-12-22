@@ -74,6 +74,18 @@ Whichever it is, that URL is what goes into Settings, the phone's home screen,
 and the bookmarklet below. `gh api repos/<owner>/<repo>/pages --jq .html_url`
 tells you which you got.
 
+The custom domain is set on the user site, `hoopyfroody/hoopyfroody.github.io`.
+It is proxied through Cloudflare, which terminates TLS and forwards to GitHub
+Pages:
+
+- Do not try to turn on "Enforce HTTPS" for Pages, here or on the user site.
+  `gh api -X PUT .../pages -F https_enforced=true` fails with "The certificate
+  does not exist yet", because GitHub cannot issue a certificate for a domain
+  that points at Cloudflare. It is not needed: Cloudflare already redirects
+  http to https, so the service worker registers.
+- Cloudflare can cache the scripts and styles, so a deploy may not be visible
+  immediately.
+
 ### 3. The token
 
 Create a **fine-grained** personal access token
